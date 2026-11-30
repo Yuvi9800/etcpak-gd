@@ -14,23 +14,27 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Set up Python and SCons
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
-      - run: pip install scons
+          python-version: '3.x'
 
-      - name: Set up Android NDK r29
+      - name: Install SCons
+        run: python -m pip install scons
+
+      - name: Set up Java JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Android NDK
         uses: nttld/setup-ndk@v1
-        id: setup_ndk
         with:
           ndk-version: r29
-          add-to-path: true
+          link-to-sdk: true
 
       - name: Build godot-cpp and plugin for Android arm64 release
-        env:
-          ANDROID_NDK_ROOT: ${{ steps.setup_ndk.outputs.ndk-path }}
-          TOOLCHAIN: ${{ steps.setup_ndk.outputs.ndk-path }}/toolchains/llvm/prebuilt/linux-x86_64/bin
         run: |
           cd godot-cpp
           scons platform=android arch=arm64 target=template_release android_api_level=24 use_llvm=yes -j$(nproc)
