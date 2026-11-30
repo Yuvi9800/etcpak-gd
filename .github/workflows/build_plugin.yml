@@ -37,9 +37,9 @@ jobs:
       - name: Build godot-cpp and plugin for Android arm64 release
         run: |
           cd godot-cpp
-          scons platform=android arch=arm64 target=template_release android_api_level=24 use_llvm=yes -j$(nproc)
+          scons platform=android arch=arm64 target=template_release debug_symbols=no
           cd ..
-          scons platform=android arch=arm64 target=template_release -j$(nproc)
+          scons platform=android arch=arm64 target=template_release debug_symbols=no
 
       - name: Upload Android arm64 binary
         uses: actions/upload-artifact@v4
