@@ -1,0 +1,77 @@
+name: Build ETC2 GDExtension
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-android-arm64:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository and submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set up Python and SCons
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install scons
+
+      - name: Set up Android NDK r29
+        uses: nttld/setup-ndk@v1
+        id: setup_ndk
+        with:
+          ndk-version: r29
+          add-to-path: true
+
+      - name: Build godot-cpp and plugin for Android arm64 release
+        env:
+          ANDROID_NDK_ROOT: ${{ steps.setup_ndk.outputs.ndk-path }}
+          TOOLCHAIN: ${{ steps.setup_ndk.outputs.ndk-path }}/toolchains/llvm/prebuilt/linux-x86_64/bin
+        run: |
+          cd godot-cpp
+          scons platform=android arch=arm64 target=template_release android_api_level=24 use_llvm=yes -j$(nproc)
+          cd ..
+          scons platform=android arch=arm64 target=template_release -j$(nproc)
+
+      - name: Upload Android arm64 binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: etcpak-android-arm64-release
+          path: project/addons/etcpak/bin/libetcpak_gd.android.template_release.arm64.so
+
+  build-windows-x86_64:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository and submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set up Python and SCons
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install scons
+
+      - name: Build godot-cpp and plugin for Windows x86_64
+        shell: cmd
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat" || call "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat"
+          cd godot-cpp
+          scons platform=windows arch=x86_64 target=template_debug -j%NUMBER_OF_PROCESSORS%
+          scons platform=windows arch=x86_64 target=template_release -j%NUMBER_OF_PROCESSORS%
+          cd ..
+          scons platform=windows arch=x86_64 target=template_debug
+          scons platform=windows arch=x86_64 target=template_release
+
+      - name: Upload Windows x86_64 binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: etcpak-windows-x86_64
+          path: |
+            project/addons/etcpak/bin/libetcpak_gd.windows.template_debug.x86_64.dll
+            project/addons/etcpak/bin/libetcpak_gd.windows.template_release.x86_64.dll
