@@ -1,0 +1,8 @@
+[configuration]
+entry_symbol = "etc_compressor_init"
+compatibility_minimum = "4.4"
+
+[libraries]
+windows.debug.x86_64 = "res://addons/etcpak/bin/libetcpak_gd.windows.template_debug.x86_64.dll"
+windows.release.x86_64 = "res://addons/etcpak/bin/libetcpak_gd.windows.template_release.x86_64.dll"
+android.release.arm64 = "res://addons/etcpak/bin/libetcpak_gd.android.template_release.arm64.so"
