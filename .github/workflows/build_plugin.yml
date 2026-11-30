@@ -36,7 +36,7 @@ jobs:
 
       - name: Build godot-cpp and plugin for Android arm64 release
         run: |
-          scons platform=android arch=arm64 target=template_release debug_symbols=no
+          scons platform=android arch=arm64 target=template_release debug_symbols=no api_version=4.7
 
       - name: Upload Android arm64 binary
         uses: actions/upload-artifact@v4
