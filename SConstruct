@@ -35,7 +35,7 @@ src_files = [
 
 # 4. Resolve output library path dynamically
 suffix = env["SHLIBSUFFIX"]
-target_name = f"libetcpak.{env['platform']}.{env['target']}.{env['arch']}{suffix}"
+target_name = f"libetcpak_gd.{env['platform']}.{env['target']}.{env['arch']}{suffix}"
 library_target = os.path.join("project", "addons", "etcpak", "bin", target_name)
 
 # 5. Compile shared library using godot-cpp's configured environment
