@@ -31,7 +31,7 @@ jobs:
       - name: Set up Android NDK
         uses: nttld/setup-ndk@v1
         with:
-          ndk-version: r29
+          ndk-version: r28b
           link-to-sdk: true
 
       - name: Build godot-cpp and plugin for Android arm64 release
