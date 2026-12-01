@@ -27,11 +27,21 @@ env.Append(CPPPATH=[
     "thirdparty/etcpak",
 ])
 
+
 # 3. Gather extension and etcpak source files (exclude standalone main.cpp if present)
-src_files = [
-    f for f in (list(Glob("src/*.cpp")) + list(Glob("thirdparty/etcpak/*.cpp")))
-    if os.path.basename(str(f)) != "main.cpp"
+excluded_etcpak = {
+    "main.cpp",
+    "Application.cpp",
+    "Bitmap.cpp",
+}
+
+etcpak_sources = [
+    f for f in Glob("thirdparty/etcpak/*.cpp")
+    if os.path.basename(str(f)) not in excluded_etcpak
 ]
+
+src_files = list(Glob("src/*.cpp")) + etcpak_sources
+
 
 # 4. Resolve output library path dynamically
 suffix = env["SHLIBSUFFIX"]
