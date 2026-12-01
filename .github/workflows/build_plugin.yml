@@ -58,16 +58,15 @@ jobs:
           python-version: "3.11"
       - run: pip install scons
 
+      - name: Set up Visual Studio / MSVC environment
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
       - name: Build godot-cpp and plugin for Windows x86_64
-        shell: cmd
         run: |
-          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat" || call "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat"
-          cd godot-cpp
-          scons platform=windows arch=x86_64 target=template_debug -j%NUMBER_OF_PROCESSORS%
-          scons platform=windows arch=x86_64 target=template_release -j%NUMBER_OF_PROCESSORS%
-          cd ..
-          scons platform=windows arch=x86_64 target=template_debug
-          scons platform=windows arch=x86_64 target=template_release
+          scons platform=windows arch=x86_64 target=template_debug api_version=4.7
+          scons platform=windows arch=x86_64 target=template_release debug_symbols=no api_version=4.7
 
       - name: Upload Windows x86_64 binaries
         uses: actions/upload-artifact@v4
