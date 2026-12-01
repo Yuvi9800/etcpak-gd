@@ -3,11 +3,14 @@
 #include <string.h>
 #include <assert.h>
 
+#ifndef ETCPAK_NO_PNG
 #include <png.h>
+#endif
 
 #include "Bitmap.hpp"
 #include "Debug.hpp"
 
+#ifndef ETCPAK_NO_PNG
 Bitmap::Bitmap( const char* fn, unsigned int lines, bool bgr )
     : m_block( nullptr )
     , m_lines( lines )
@@ -113,6 +116,7 @@ Bitmap::Bitmap( const char* fn, unsigned int lines, bool bgr )
         fclose( f );
     } );
 }
+#endif
 
 Bitmap::Bitmap( const v2i& size )
     : m_data( new uint32_t[size.x*size.y] )
@@ -136,6 +140,7 @@ Bitmap::~Bitmap()
     delete[] m_data;
 }
 
+#ifndef ETCPAK_NO_PNG
 void Bitmap::Write( const char* fn )
 {
     FILE* f = fopen( fn, "wb" );
@@ -162,6 +167,7 @@ void Bitmap::Write( const char* fn )
 
     fclose( f );
 }
+#endif
 
 const uint32_t* Bitmap::NextBlock( unsigned int& lines, bool& done )
 {

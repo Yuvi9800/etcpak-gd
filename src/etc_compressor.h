@@ -15,6 +15,9 @@ protected:
 public:
 	// Encodes width * height * 4 RGBA8 bytes into ETC2 RGBA8 blocks (width * height bytes).
 	PackedByteArray compress_rgba8_to_etc2_rgba8(const PackedByteArray &p_rgba, int p_width, int p_height);
+
+	// Uses DXT/S3TC on Windows and ETC2 on Android.
+	PackedByteArray compress_rgba8(const PackedByteArray &p_rgba, int p_width, int p_height);
 };
 
 #endif // ETC_COMPRESSOR_H

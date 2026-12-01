@@ -12,11 +12,15 @@
 class Bitmap
 {
 public:
+#ifndef ETCPAK_NO_PNG
     Bitmap( const char* fn, unsigned int lines, bool bgr );
+#endif
     Bitmap( const v2i& size );
     virtual ~Bitmap();
 
+#ifndef ETCPAK_NO_PNG
     void Write( const char* fn );
+#endif
 
     uint32_t* Data() { if( m_load.valid() ) m_load.wait(); return m_data; }
     const uint32_t* Data() const { if( m_load.valid() ) m_load.wait(); return m_data; }

@@ -20,19 +20,24 @@ elif env["platform"] == "windows" and env["target"] == "template_release":
         env.Append(CXXFLAGS=["/O2", "/GL"])
         env.Append(LINKFLAGS=["/LTCG"])
 
-# 2. Add include paths for your extension and etcpak
+# 2. Add include paths and preprocessor defines for your extension and etcpak
 env.Append(CPPPATH=[
     "src",
     ".",
     "thirdparty/etcpak",
+    "thirdparty/etcpak/bcdec",
 ])
 
+env.Append(CPPDEFINES=[
+    "ETCPAK_NO_PNG",
+])
 
-# 3. Gather extension and etcpak source files (exclude standalone main.cpp if present)
+# 3. Gather extension and etcpak source files (exclude standalone main.cpp and unused helpers)
 excluded_etcpak = {
     "main.cpp",
     "Application.cpp",
-    "Bitmap.cpp",
+    "BitmapDownsampled.cpp",
+    "DataProvider.cpp",
 }
 
 etcpak_sources = [
@@ -40,8 +45,9 @@ etcpak_sources = [
     if os.path.basename(str(f)) not in excluded_etcpak
 ]
 
-src_files = list(Glob("src/*.cpp")) + etcpak_sources
+bcdec_c = list(Glob("thirdparty/etcpak/*.c")) + list(Glob("thirdparty/etcpak/bcdec/*.c"))
 
+src_files = list(Glob("src/*.cpp")) + etcpak_sources + bcdec_c
 
 # 4. Resolve output library path dynamically
 suffix = env["SHLIBSUFFIX"]
